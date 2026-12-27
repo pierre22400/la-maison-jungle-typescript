@@ -1,13 +1,12 @@
 import { Link } from 'react-router-dom'
 import '../../styles/Banner.css'
 import logo from '../../assets/logo.png'
+import type { CartItem } from "../../types"
 
-interface BannerCartItem {
-  amount: number
-}
+
 
 interface BannerProps {
-  cart?: BannerCartItem[] | null
+  cart?: CartItem[] | null
 }
 
 function Banner({ cart }: BannerProps) {
