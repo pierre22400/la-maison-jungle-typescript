@@ -6,11 +6,11 @@ import type { CartItem } from "../../types"
 
 
 interface BannerProps {
-  cart?: CartItem[] | null
+  cart: CartItem[] 
 }
 
 function Banner({ cart }: BannerProps) {
-	const totalItems = cart ? cart.reduce((acc, item) => acc + item.amount, 0) : 0
+	const totalItems = cart.reduce((acc, item) => acc + item.amount, 0)
 
 	return (
 		<div className='lmj-banner'>
