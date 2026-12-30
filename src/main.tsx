@@ -1,12 +1,19 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
-
-// Configuration TypeScript pour ignorer l'erreur de type à supprimer quand App sera en TypeScript
-// @ts-expect-error
 import App from "./components/App";
 
-createRoot(document.getElementById("root")!).render(
+/**
+ * LA MAISON JUNGLE
+ *
+ * Monte l'application dans le point d'entrée fourni par index.html.
+ */
+const root = document.getElementById("root");
+if (!root) {
+  throw new Error("Élément #root introuvable dans index.html");
+}
+
+createRoot(root).render(
   <StrictMode>
     <App />
   </StrictMode>
