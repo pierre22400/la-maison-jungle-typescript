@@ -9,12 +9,26 @@
 /**
  * Catégories disponibles dans le catalogue.
  */
-export type PlantCategory = "classique" | "extérieur" | "plante grasse";
+export type PlantCategory =
+  | "classique"
+  | "extérieur"
+  | "plante grasse";
 
 /**
- * Niveau de luminosité ou d'arrosage.
+ * Niveaux de luminosité et d'arrosage.
  */
-export type CareLevel = 1 | 2 | 3;
+export const CareLevel = {
+  Low: 1,
+  Medium: 2,
+  High: 3,
+} as const;
+
+/**
+ * Déduit les niveaux autorisés à partir
+ * des valeurs de l'objet CareLevel.
+ */
+export type CareLevel =
+  (typeof CareLevel)[keyof typeof CareLevel];
 
 /**
  * Représente une plante du catalogue.
@@ -35,6 +49,7 @@ export interface Plant {
  * Réutilise les propriétés de Plant nécessaires
  * à la gestion des achats.
  */
-export interface CartItem extends Pick<Plant, "name" | "price"> {
+export interface CartItem
+  extends Pick<Plant, "name" | "price"> {
   amount: number;
 }

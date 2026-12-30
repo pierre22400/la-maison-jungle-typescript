@@ -1,3 +1,4 @@
+import { CareLevel, type Plant } from "../types";
 import monstera from "../assets/monstera.jpg";
 import lyrata from "../assets/lyrata.jpg";
 import pothos from "../assets/pothos.jpg";
@@ -19,12 +20,12 @@ import aloeVera from "../assets/aloeVera.jpeg";
 import echeveria from "../assets/echeveria.jpeg";
 import crassula from "../assets/crassula.jpg";
 
-export const plantList = [
+export const plantList: Plant[] = [
   {
     name: "monstera",
     category: "classique",
     id: "1ed",
-    light: 2,
+    light: CareLevel.Medium,
     water: 3,
     cover: monstera,
     price: 15,
@@ -36,7 +37,7 @@ export const plantList = [
     category: "classique",
     id: "2ab",
     light: 3,
-    water: 1,
+    water: CareLevel.Low,
     cover: lyrata,
     price: 16,
     description:
@@ -47,8 +48,8 @@ export const plantList = [
     name: "pothos argenté",
     category: "classique",
     id: "3sd",
-    light: 1,
-    water: 2,
+    light: CareLevel.Low,
+    water: CareLevel.Medium,
     cover: pothos,
     price: 9,
     description:
@@ -58,7 +59,7 @@ export const plantList = [
     name: "calathea",
     category: "classique",
     id: "4kk",
-    light: 2,
+    light: CareLevel.Medium,
     water: 3,
     cover: calathea,
     price: 20,
@@ -70,7 +71,7 @@ export const plantList = [
     category: "extérieur",
     id: "5pl",
     light: 3,
-    water: 1,
+    water: CareLevel.Low,
     cover: olivier,
     price: 25,
     description:
@@ -81,8 +82,8 @@ export const plantList = [
     name: "cactus",
     category: "plante grasse",
     id: "8fp",
-    light: 2,
-    water: 1,
+    light: CareLevel.Medium,
+    water: CareLevel.Low,
     cover: cactus,
     price: 6,
     description:
@@ -92,7 +93,7 @@ export const plantList = [
     name: "basilique",
     category: "extérieur",
     id: "7ie",
-    light: 2,
+    light: CareLevel.Medium,
     water: 3,
     cover: basil,
     price: 5,
@@ -103,8 +104,8 @@ export const plantList = [
     name: "succulente",
     category: "plante grasse",
     id: "9vn",
-    light: 2,
-    water: 1,
+    light: CareLevel.Medium,
+    water: CareLevel.Low,
     cover: succulent,
     price: 8,
     description:
@@ -115,8 +116,8 @@ export const plantList = [
     name: "menthe",
     category: "extérieur",
     id: "6uo",
-    light: 2,
-    water: 2,
+    light: CareLevel.Medium,
+    water: CareLevel.Medium,
     cover: mint,
     price: 4,
     description:
@@ -126,8 +127,8 @@ export const plantList = [
     name: "orchidée",
     category: "classique",
     id: "10xy",
-    light: 2,
-    water: 2,
+    light: CareLevel.Medium,
+    water: CareLevel.Medium,
     cover: orchidee,
     price: 35,
     description:
@@ -137,8 +138,8 @@ export const plantList = [
     name: "aloe vera",
     category: "plante grasse",
     id: "11ab",
-    light: 2,
-    water: 1,
+    light: CareLevel.Medium,
+    water: CareLevel.Low,
     cover: aloeVera,
     price: 12,
     description:
@@ -149,7 +150,7 @@ export const plantList = [
     category: "extérieur",
     id: "12cd",
     light: 3,
-    water: 1,
+    water: CareLevel.Low,
     cover: lavande,
     price: 7,
     description:
@@ -159,8 +160,8 @@ export const plantList = [
     name: "ficus elastica",
     category: "classique",
     id: "13ef",
-    light: 2,
-    water: 2,
+    light: CareLevel.Medium,
+    water: CareLevel.Medium,
     cover: ficusElastica,
     price: 18,
     description:
@@ -171,7 +172,7 @@ export const plantList = [
     category: "plante grasse",
     id: "14gh",
     light: 3,
-    water: 1,
+    water: CareLevel.Low,
     cover: echeveria,
     price: 10,
     description:
@@ -182,7 +183,7 @@ export const plantList = [
     category: "extérieur",
     id: "15ij",
     light: 3,
-    water: 1,
+    water: CareLevel.Low,
     cover: romarin,
     price: 6,
     description:
@@ -192,7 +193,7 @@ export const plantList = [
     name: "philodendron",
     category: "classique",
     id: "16kl",
-    light: 1,
+    light: CareLevel.Low,
     water: 3,
     cover: philodendron,
     price: 22,
@@ -203,8 +204,8 @@ export const plantList = [
     name: "crassula",
     category: "plante grasse",
     id: "17mn",
-    light: 2,
-    water: 1,
+    light: CareLevel.Medium,
+    water: CareLevel.Low,
     cover: crassula,
     price: 9,
     description:
@@ -215,7 +216,7 @@ export const plantList = [
     category: "extérieur",
     id: "18op",
     light: 3,
-    water: 1,
+    water: CareLevel.Low,
     cover: thym,
     price: 5,
     description:
@@ -225,8 +226,8 @@ export const plantList = [
     name: "dracaena",
     category: "classique",
     id: "19qr",
-    light: 2,
-    water: 2,
+    light: CareLevel.Medium,
+    water: CareLevel.Medium,
     cover: dracaena,
     price: 14,
     description:
@@ -237,7 +238,7 @@ export const plantList = [
     category: "plante grasse",
     id: "20st",
     light: 3,
-    water: 1,
+    water: CareLevel.Low,
     cover: sedum,
     price: 7,
     description:
