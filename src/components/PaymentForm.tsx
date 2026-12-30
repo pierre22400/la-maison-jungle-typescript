@@ -90,7 +90,6 @@ function PaymentForm({
         }
     }
 
-    // Conserver ici le bloc return JSX existant
 return (
   <div className="payment-form-overlay">
     <div className="payment-form">

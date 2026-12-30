@@ -1,5 +1,15 @@
+import type { PaymentData, PaymentFormData, PaymentResult } from "../types";
+
+/**
+ * LA MAISON JUNGLE
+ *
+ * Simule les délais, les réponses et les refus du service de paiement.
+ */
+type PaymentMethod = Pick<PaymentFormData, "cardNumber" | "expiryDate" | "cvv">;
+
 export class PaymentService {
-  static async processPayment(paymentData) {
+  /** Simule une transaction et renvoie le reçu en cas de succès. */
+  static async processPayment(paymentData: PaymentData): Promise<PaymentResult> {
     await new Promise((resolve) => setTimeout(resolve, 2000));
 
     // Simulation d'un paiement réussi ou refusé
@@ -23,7 +33,10 @@ export class PaymentService {
     }
   }
 
-  static async validatePaymentMethod(paymentMethod) {
+  /** Vérifie les informations requises avant de valider le moyen de paiement. */
+  static async validatePaymentMethod(
+    paymentMethod: PaymentMethod,
+  ): Promise<{ valid: true }> {
     await new Promise((resolve) => setTimeout(resolve, 1000));
 
     const isValid =
