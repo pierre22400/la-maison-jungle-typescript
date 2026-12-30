@@ -1,4 +1,4 @@
-import { useParams, Link, useNavigate } from "react-router-dom";
+import { useParams, Link, Navigate } from "react-router-dom";
 import { plantList } from "../datas/plantList";
 import CareScale from "../components/ui/CareScale";
 import "../styles/PlantDetailPage.css";
@@ -24,13 +24,11 @@ interface PlantDetailPageProps {
  */
 function PlantDetailPage({ addToCart }: PlantDetailPageProps) {
   const { id } = useParams<"id">();
-  const navigate = useNavigate();
 
   const plant = plantList.find((p) => p.id === id);
 
   if (!plant) {
-    navigate("/404");
-    return null;
+    return <Navigate to="/404" replace />;
   }
 
   /**
