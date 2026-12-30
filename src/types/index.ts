@@ -47,10 +47,13 @@ export interface Plant {
 }
 
 /**
- * Représente une ligne du panier.
- * Réutilise les propriétés de Plant nécessaires
- * à la gestion des achats.
+ * Données nécessaires pour ajouter une plante au panier.
  */
-export interface CartItem extends Pick<Plant, "name" | "price"> {
-  amount: number;
+export type CartItemInput = Pick<Plant, 'name' | 'price'>;
+
+/**
+ * Représente une ligne du panier avec sa quantité.
+ */
+export interface CartItem extends CartItemInput {
+    amount: number;
 }
