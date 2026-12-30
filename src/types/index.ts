@@ -9,10 +9,13 @@
 /**
  * Catégories disponibles dans le catalogue.
  */
-export type PlantCategory =
-  | "classique"
-  | "extérieur"
-  | "plante grasse";
+export type PlantCategory = "classique" | "extérieur" | "plante grasse";
+
+/**
+ * Sélection active du filtre du catalogue.
+ * Une chaîne vide représente toutes les catégories.
+ */
+export type ActiveCategory = PlantCategory | "";
 
 /**
  * Niveaux de luminosité et d'arrosage.
@@ -27,8 +30,7 @@ export const CareLevel = {
  * Déduit les niveaux autorisés à partir
  * des valeurs de l'objet CareLevel.
  */
-export type CareLevel =
-  (typeof CareLevel)[keyof typeof CareLevel];
+export type CareLevel = (typeof CareLevel)[keyof typeof CareLevel];
 
 /**
  * Représente une plante du catalogue.
@@ -49,7 +51,6 @@ export interface Plant {
  * Réutilise les propriétés de Plant nécessaires
  * à la gestion des achats.
  */
-export interface CartItem
-  extends Pick<Plant, "name" | "price"> {
+export interface CartItem extends Pick<Plant, "name" | "price"> {
   amount: number;
 }
