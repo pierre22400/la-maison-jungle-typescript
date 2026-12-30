@@ -57,3 +57,43 @@ export type CartItemInput = Pick<Plant, 'name' | 'price'>;
 export interface CartItem extends CartItemInput {
     amount: number;
 }
+
+/**
+ * Données saisies dans le formulaire de paiement.
+ */
+export interface PaymentFormData {
+    cardNumber: string;
+    expiryDate: string;
+    cvv: string;
+    cardholderName: string;
+}
+
+/**
+ * Noms des champs autorisés du formulaire.
+ */
+export type PaymentField = keyof PaymentFormData;
+
+/**
+ * Erreurs de validation associées aux champs.
+ */
+export type PaymentErrors =
+    Partial<Record<PaymentField, string | null>>;
+
+/**
+ * Données transmises au service de paiement.
+ */
+export interface PaymentData extends PaymentFormData {
+    amount: number;
+}
+
+/**
+ * Résultat d'un paiement réussi.
+ */
+export interface PaymentResult {
+    success: true;
+    transactionId: string;
+    amount: number;
+    currency: 'EUR';
+    status: 'succeeded';
+    timestamp: string;
+}
